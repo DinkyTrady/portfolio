@@ -238,7 +238,7 @@ export const repositories: RepositoryItem[] = [
 		type: 'React application',
 		languages: ['TypeScript', 'CSS', 'JavaScript', 'HTML'],
 		description:
-			'A React and TypeScript web application organized around routing, pages, navigation, and shared components. Its README still contains the default Vite setup guide.',
+			'A React and TypeScript web application organized around routing, pages, navigation, and shared components.',
 		url: 'https://github.com/DinkyTrady/Arey-Web',
 	},
 	{
