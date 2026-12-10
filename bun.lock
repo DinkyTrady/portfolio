@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "portofolio",
+      "name": "portfolio",
       "dependencies": {
         "@astrojs/react": "^7.1.9",
         "@tailwindcss/vite": "^4.3.5",
