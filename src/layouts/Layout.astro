@@ -1,23 +1,83 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Randy Dinky Saputra — Backend Developer',
+	description = 'Portfolio of Randy Dinky Saputra, an Informatics Engineering student at UNESA focused on backend engineering, REST APIs, and relational databases.',
+} = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<meta name="theme-color" content="#f8f7f4" />
+		<script is:inline>
+			(() => {
+				try {
+					const stored = localStorage.getItem('theme');
+					const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					const theme = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+					document.documentElement.dataset.theme = theme;
+					const meta = document.querySelector('meta[name="theme-color"]');
+					if (meta) meta.setAttribute('content', theme === 'dark' ? '#1f211e' : '#f8f7f4');
+				} catch {
+					document.documentElement.dataset.theme = 'light';
+				}
+			})();
+		</script>
 	</head>
 	<body>
 		<slot />
+		<script is:inline>
+			(() => {
+				const toggle = document.querySelector('[data-theme-toggle]');
+				const label = document.querySelector('[data-theme-label]');
+				const meta = document.querySelector('meta[name="theme-color"]');
+				if (!(toggle instanceof HTMLButtonElement)) return;
+
+				const applyTheme = (theme, persist) => {
+					document.documentElement.dataset.theme = theme;
+					const isDark = theme === 'dark';
+					toggle.setAttribute('aria-pressed', String(isDark));
+					toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+					if (label) label.textContent = isDark ? 'Light' : 'Dark';
+					if (meta) meta.setAttribute('content', isDark ? '#1f211e' : '#f8f7f4');
+					if (persist) {
+						try {
+							localStorage.setItem('theme', theme);
+						} catch {}
+					}
+				};
+
+				const initial = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+				applyTheme(initial, false);
+
+				toggle.addEventListener('click', () => {
+					const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+					applyTheme(next, true);
+				});
+
+				const media = window.matchMedia('(prefers-color-scheme: dark)');
+				media.addEventListener('change', (event) => {
+					try {
+						if (localStorage.getItem('theme')) return;
+					} catch {}
+					applyTheme(event.matches ? 'dark' : 'light', false);
+				});
+			})();
+		</script>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

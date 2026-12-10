@@ -1,0 +1,33 @@
+---
+import PortfolioSection from '../PortfolioSection.astro';
+import SectionHeader from '../SectionHeader.astro';
+import { contacts } from '../../data/portfolio';
+---
+
+<PortfolioSection id="contact-panel" labelledBy="tab-contact">
+	<SectionHeader
+		kicker="Get in touch"
+		title="Contact"
+		intro="For questions about my work, project discussions, or professional opportunities, reach me through any of these channels."
+	/>
+
+	<address class="mt-8 grid max-w-[600px] border-t border-line-strong not-italic">
+		{
+			contacts.map((contact, index) => (
+				<a
+					class="group grid grid-cols-[120px_minmax(0,1fr)] gap-4 border-b border-line py-4 no-underline transition-[border-color,padding-left] duration-200 hover:border-pine hover:pl-1.5 max-[25rem]:grid-cols-1 max-[25rem]:gap-1"
+					href={contact.href}
+					target={contact.external ? '_blank' : undefined}
+					rel={contact.external ? 'noreferrer' : undefined}
+					data-reveal
+					style={`--reveal-delay: ${70 + index * 60}ms`}
+				>
+					<span class="text-[0.85rem] text-subtle">{contact.label}</span>
+					<span class="text-[0.9rem] text-pine underline-offset-[0.2em] group-hover:underline">
+						{contact.value}
+					</span>
+				</a>
+			))
+		}
+	</address>
+</PortfolioSection>

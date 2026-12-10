@@ -1,11 +1,42 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Sidebar from '../components/Sidebar.astro';
+import AboutSection from '../components/sections/AboutSection.astro';
+import ProjectsSection from '../components/sections/ProjectsSection.astro';
+import ResumeSection from '../components/sections/ResumeSection.astro';
+import SkillsSection from '../components/sections/SkillsSection.astro';
+import RepositoriesSection from '../components/sections/RepositoriesSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import { educationEntry, experienceEntry } from '../data/portfolio';
 ---
 
 <Layout>
-	<Welcome />
+	<a
+		class="absolute -top-16 left-4 z-30 bg-ink px-3.5 py-2.5 text-[0.85rem] text-bg no-underline focus:top-3"
+		href="#main"
+	>
+		Skip to content
+	</a>
+
+	<div class="mx-auto grid min-h-screen w-full max-w-[1080px] grid-cols-[248px_minmax(0,1fr)] max-[58rem]:grid-cols-[220px_minmax(0,1fr)] max-[46rem]:block">
+		<Sidebar />
+
+		<main
+			class="relative flex w-full min-w-0 flex-col items-center px-[clamp(1.5rem,4vw,3rem)] pt-0 pb-[clamp(3rem,8vh,5rem)] max-[46rem]:px-(--gutter) max-[46rem]:pt-8 max-[46rem]:pb-16"
+			id="main"
+		>
+			<AboutSection />
+			<ProjectsSection />
+			<ResumeSection entry={experienceEntry} />
+			<ResumeSection entry={educationEntry} />
+			<SkillsSection />
+			<RepositoriesSection />
+			<ContactSection />
+		</main>
+	</div>
+
+	<script>
+		import { initPortfolioScroll } from '../scripts/scroll-engine';
+		initPortfolioScroll();
+	</script>
 </Layout>

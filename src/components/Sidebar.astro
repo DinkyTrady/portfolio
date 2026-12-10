@@ -1,0 +1,88 @@
+---
+import { navItems, profile } from '../data/portfolio';
+---
+
+<aside
+	class="sidebar sticky top-0 flex h-svh flex-col overflow-x-hidden overflow-y-auto border-r border-line bg-bg px-5 pt-9 pb-7 max-[58rem]:px-4 max-[46rem]:static max-[46rem]:h-auto max-[46rem]:overflow-visible max-[46rem]:border-r-0 max-[46rem]:border-b max-[46rem]:px-(--gutter) max-[46rem]:pt-5 max-[46rem]:pb-0"
+	aria-label="Portfolio navigation"
+>
+	<div
+		class="sidebar__progress pointer-events-none absolute top-0 right-0 h-full w-[2px] bg-pine opacity-65 max-[46rem]:fixed max-[46rem]:right-auto max-[46rem]:left-0 max-[46rem]:z-30 max-[46rem]:h-[2px] max-[46rem]:w-full"
+		data-scroll-progress
+		aria-hidden="true"
+	></div>
+
+	<div class="px-2.5 max-[46rem]:px-0">
+		<a
+			class="inline-block text-[1.05rem] font-[650] tracking-[-0.025em] text-ink no-underline"
+			href="#about-panel"
+		>
+			{profile.name}
+		</a>
+		<p class="mt-4 text-[0.9rem] font-[550] text-ink max-[46rem]:mt-1.5 max-[46rem]:inline-block max-[46rem]:text-[0.82rem] max-[25rem]:block">
+			{profile.role}
+		</p>
+		<p class="mt-1 text-[0.82rem] text-subtle max-[46rem]:mt-0 max-[46rem]:ml-2.5 max-[46rem]:inline-block max-[46rem]:text-[0.79rem] max-[25rem]:mt-0.5 max-[25rem]:ml-0 max-[25rem]:block">
+			{profile.location}
+		</p>
+	</div>
+
+	<nav
+		class="tab-list mt-13 grid gap-0.5 max-[46rem]:mt-4 max-[46rem]:-mx-(--gutter) max-[46rem]:flex max-[46rem]:gap-0.5 max-[46rem]:overflow-x-auto max-[46rem]:px-(--gutter) max-[46rem]:[scrollbar-width:thin]"
+		aria-label="Portfolio sections"
+	>
+		{
+			navItems.map((item, index) => (
+				<a
+					class="tab-button block w-full cursor-pointer border-0 border-l-2 border-transparent bg-transparent px-3 py-2.5 text-left text-[0.9rem] text-subtle no-underline hover:bg-tint hover:text-ink max-[46rem]:w-auto max-[46rem]:flex-none max-[46rem]:border-b-2 max-[46rem]:border-l-0 max-[46rem]:px-3 max-[46rem]:text-[0.83rem] max-[46rem]:whitespace-nowrap"
+					id={item.id}
+					href={`#${item.panelId}`}
+					aria-current={index === 0 ? 'location' : undefined}
+				>
+					{item.label}
+				</a>
+			))
+		}
+	</nav>
+
+	<div class="mt-auto grid justify-items-start gap-2.5 px-2.5 max-[46rem]:m-0 max-[46rem]:flex max-[46rem]:items-center max-[46rem]:gap-4 max-[46rem]:px-0 max-[46rem]:py-3">
+		<a class="text-[0.82rem] text-subtle no-underline underline-offset-[0.2em] hover:text-pine hover:underline transition-colors" href={`mailto:${profile.email}`}>
+			Email
+		</a>
+		<a class="text-[0.82rem] text-subtle no-underline underline-offset-[0.2em] hover:text-pine hover:underline transition-colors" href={profile.github} target="_blank" rel="noreferrer">
+			GitHub
+		</a>
+		<a class="text-[0.82rem] text-subtle no-underline underline-offset-[0.2em] hover:text-pine hover:underline transition-colors" href={profile.cvPath} target="_blank" rel="noreferrer">
+			CV (PDF)
+		</a>
+		<button
+			class="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-[0.82rem] text-subtle hover:text-pine transition-colors max-[46rem]:m-0 max-[46rem]:ml-auto"
+			type="button"
+			data-theme-toggle
+			aria-label="Switch to dark theme"
+			aria-pressed="false"
+		>
+			<svg class="theme-toggle__icon theme-toggle__icon--moon h-[17px] w-[17px]" viewBox="0 0 20 20" aria-hidden="true">
+				<path
+					d="M17.2 12.45A7.1 7.1 0 0 1 7.55 2.8a7.2 7.2 0 1 0 9.65 9.65Z"
+					fill="none"
+					stroke="currentColor"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="1.5"
+				/>
+			</svg>
+			<svg class="theme-toggle__icon theme-toggle__icon--sun h-[17px] w-[17px]" viewBox="0 0 20 20" aria-hidden="true">
+				<circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5" />
+				<path
+					d="M10 2.2v1.6m0 12.4v1.6M17.8 10h-1.6M3.8 10H2.2m13.3-5.5-1.1 1.1M5.6 14.4l-1.1 1.1m11.1 0-1.1-1.1M5.6 5.6 4.5 4.5"
+					fill="none"
+					stroke="currentColor"
+					stroke-linecap="round"
+					stroke-width="1.5"
+				/>
+			</svg>
+			<span data-theme-label>Dark</span>
+		</button>
+	</div>
+</aside>

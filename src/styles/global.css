@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css";
+
+@theme inline {
+	--color-bg: var(--color-page);
+	--color-card: var(--color-surface);
+	--color-tint: var(--color-section);
+	--color-ink: var(--color-text);
+	--color-subtle: var(--color-muted);
+	--color-pine: var(--color-accent);
+	--color-line: var(--color-border);
+	--color-line-strong: var(--color-border-strong);
+}
+
+/* Sidebar active state, progress bar, and theme icons */
+.sidebar__progress {
+	transform-origin: top center;
+	transform: scaleY(var(--scroll-progress, 0));
+}
+
+.tab-button {
+	transition:
+		color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab-button[aria-current="location"] {
+	border-left-color: var(--color-accent);
+	background: var(--color-section);
+	color: var(--color-text);
+	font-weight: 620;
+}
+
+.theme-toggle__icon--sun,
+:root[data-theme="dark"] .theme-toggle__icon--moon {
+	display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--sun {
+	display: block;
+}
+
+/* Sticky Stacking + Overlapping Sections */
+.page-section {
+	position: sticky;
+	top: var(--sticky-top, 0px);
+	width: 100%;
+	min-width: 0;
+	max-width: 760px;
+	min-height: 100vh;
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding-block: clamp(2.5rem, 5vh, 3.75rem);
+	background: var(--color-page);
+	isolation: isolate;
+}
+
+.page-section:nth-of-type(1) { z-index: 1; }
+.page-section:nth-of-type(2) { z-index: 2; }
+.page-section:nth-of-type(3) { z-index: 3; }
+.page-section:nth-of-type(4) { z-index: 4; }
+.page-section:nth-of-type(5) { z-index: 5; }
+.page-section:nth-of-type(6) { z-index: 6; }
+.page-section:nth-of-type(7) { z-index: 7; }
+
+/* Scroll-driven inner depth recession (kept off sticky element itself) */
+.page-section__inner {
+	width: 100%;
+	min-width: 0;
+	transform-origin: 50% 30%;
+	transform: translate3d(0, calc(var(--cover, 0) * -14px), 0)
+		scale(calc(1 - var(--cover, 0) * 0.028));
+	opacity: calc(1 - var(--cover, 0) * 0.62);
+	will-change: transform, opacity;
+}
+
+/* Scroll Reveal Transition */
+.reveal-ready [data-reveal] {
+	opacity: 0;
+	transform: translate3d(0, 18px, 0);
+	transition:
+		opacity 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+		transform 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+/* Shared card & link hover micro-interactions */
+.portfolio-card:not(.repo-card) {
+	transition:
+		border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+		transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-card:not(.repo-card):hover {
+	border-color: var(--color-border-strong);
+	transform: translateY(-2px);
+	box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--color-text) 24%, transparent);
+}
+
+.link-arrow span {
+	display: inline-block;
+	transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-arrow:hover span {
+	transform: translate(2px, -2px);
+}
+
+/* Horizontal Repository Rail */
+.repo-rail {
+	scroll-snap-type: x proximity;
+	scroll-behavior: smooth;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+	cursor: grab;
+}
+
+.repo-rail::-webkit-scrollbar {
+	display: none;
+}
+
+.repo-rail[data-dragging="true"] {
+	scroll-behavior: auto;
+	scroll-snap-type: none;
+	user-select: none;
+	cursor: grabbing;
+}
+
+.repo-rail__progress-bar {
+	transform-origin: left center;
+	transform: scaleX(var(--rail-progress, 0.15));
+	transition: transform 120ms linear;
+}
+
+@media (max-width: 46rem) {
+	.sidebar__progress {
+		transform-origin: left center;
+		transform: scaleX(var(--scroll-progress, 0));
+	}
+
+	.tab-button[aria-current="location"] {
+		border-left-color: transparent;
+		border-bottom-color: var(--color-accent);
+	}
+
+	.page-section {
+		position: relative;
+		top: auto;
+		min-height: auto;
+		justify-content: flex-start;
+		padding-block: clamp(2rem, 6vh, 3.25rem);
+	}
+
+	.page-section__inner {
+		transform: none;
+		opacity: 1;
+		will-change: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.page-section__inner {
+		transform: none !important;
+		opacity: 1 !important;
+		will-change: auto;
+	}
+
+	.sidebar__progress {
+		display: none;
+	}
+
+	.reveal-ready [data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.portfolio-card,
+	.link-arrow span,
+	.repo-rail__progress-bar,
+	.tab-button {
+		transition: none;
+	}
+
+	.repo-rail {
+		scroll-behavior: auto;
+	}
+}

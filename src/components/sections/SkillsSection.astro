@@ -1,0 +1,51 @@
+---
+import PortfolioSection from '../PortfolioSection.astro';
+import SectionHeader from '../SectionHeader.astro';
+import { profile, skillGroups } from '../../data/portfolio';
+---
+
+<PortfolioSection id="skills-panel" labelledBy="tab-skills">
+	<SectionHeader
+		kicker="GitHub language data"
+		title="Skills"
+		intro="GitHub-reported languages grouped by the kinds of projects they appear in. A language may appear in more than one area; counts are repository totals, not proficiency ratings."
+	/>
+
+	<div class="mt-7 grid grid-cols-2 gap-x-8 gap-y-7 max-[46rem]:grid-cols-1 max-[46rem]:gap-y-5.5">
+		{
+			skillGroups.map((group, index) => (
+				<section
+					aria-labelledby={`skill-group-${index}`}
+					data-reveal
+					style={`--reveal-delay: ${60 + index * 45}ms`}
+				>
+					<h2 id={`skill-group-${index}`} class="text-[0.96rem] font-[620] tracking-[-0.015em]">
+						{group.name}
+					</h2>
+					<ul class="mt-2 grid grid-cols-1 list-none p-0">
+						{group.languages.map((language) => (
+							<li class="flex min-w-0 items-baseline justify-between gap-4 border-b border-line py-3">
+								<span class="text-[0.88rem] font-[550]">{language.name}</span>
+								<span class="text-right text-[0.76rem] text-subtle">
+									{language.repositories}{' '}
+									{language.repositories === 1 ? 'repository' : 'repositories'}
+								</span>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</div>
+
+	<a
+		class="link-arrow mt-5.5 inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-pine underline-offset-[0.2em]"
+		href={profile.github}
+		target="_blank"
+		rel="noreferrer"
+		data-reveal
+		style="--reveal-delay: 220ms"
+	>
+		View my GitHub profile <span aria-hidden="true">↗</span>
+	</a>
+</PortfolioSection>

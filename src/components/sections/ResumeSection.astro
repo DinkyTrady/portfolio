@@ -1,0 +1,32 @@
+---
+import PortfolioSection from '../PortfolioSection.astro';
+import SectionHeader from '../SectionHeader.astro';
+import type { ResumeItem } from '../../data/portfolio';
+
+interface Props {
+	entry: ResumeItem;
+}
+
+const { entry } = Astro.props;
+---
+
+<PortfolioSection id={entry.id} labelledBy={entry.tabId}>
+	<SectionHeader kicker={entry.kicker} title={entry.heading} />
+
+	<article
+		class="mt-9 grid grid-cols-[minmax(150px,0.62fr)_minmax(0,1.6fr)] gap-10 border-t border-line-strong pt-5.5 max-[46rem]:grid-cols-1 max-[46rem]:gap-3"
+		data-reveal
+		style="--reveal-delay: 80ms"
+	>
+		<p class="text-[0.84rem] text-subtle tabular-nums">{entry.date}</p>
+		<div>
+			<h2 class="text-[1.12rem] font-[630] tracking-[-0.025em] leading-[1.35]">{entry.role}</h2>
+			<p class="mt-1.5 text-[0.85rem] text-subtle">{entry.place}</p>
+			{
+				entry.details.map((detail) => (
+					<p class="mt-3.5 max-w-[68ch] text-[0.92rem] leading-[1.7] text-ink">{detail}</p>
+				))
+			}
+		</div>
+	</article>
+</PortfolioSection>

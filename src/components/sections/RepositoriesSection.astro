@@ -1,0 +1,9 @@
+---
+import PortfolioSection from '../PortfolioSection.astro';
+import RepositoryRail from '../RepositoryRail';
+import { allRepositories, repositories } from '../../data/portfolio';
+---
+
+<PortfolioSection id="repositories-panel" labelledBy="tab-repositories">
+	<RepositoryRail client:load repositories={repositories} totalCount={allRepositories.length} />
+</PortfolioSection>

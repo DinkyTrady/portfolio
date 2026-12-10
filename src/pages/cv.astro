@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import cvFile from '../data/CV_Randy Dinky Saputra.pdf?url';
+---
+
+<Layout
+	title="Randy Dinky Saputra — CV"
+	description="View or download Randy Dinky Saputra's CV."
+>
+	<main class="min-h-screen bg-bg">
+		<header class="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5 max-[46rem]:px-(--gutter)">
+			<a
+				class="text-[0.84rem] text-subtle underline-offset-[0.2em] hover:text-pine hover:underline"
+				href="/"
+			>
+				Back to portfolio
+			</a>
+			<a
+				class="text-[0.84rem] font-semibold text-pine underline-offset-[0.2em] hover:underline"
+				href={cvFile}
+				download="CV_Randy Dinky Saputra.pdf"
+			>
+				Download PDF
+			</a>
+		</header>
+		<iframe
+			class="block h-[calc(100vh-3.5rem)] w-full border-0 max-[46rem]:h-[calc(100svh-3.5rem)]"
+			src={cvFile}
+			title="Randy Dinky Saputra CV"
+		/>
+	</main>
+</Layout>

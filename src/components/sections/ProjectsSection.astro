@@ -1,0 +1,41 @@
+---
+import PortfolioSection from '../PortfolioSection.astro';
+import SectionHeader from '../SectionHeader.astro';
+import { featuredProjects } from '../../data/portfolio';
+---
+
+<PortfolioSection id="projects-panel" labelledBy="tab-projects">
+	<SectionHeader
+		kicker="Selected work"
+		title="Projects"
+		intro="A few projects that show how I approach real requirements, backend workflows, and data."
+	/>
+
+	<div class="mt-8 grid grid-cols-2 gap-4 max-[58rem]:grid-cols-1">
+		{
+			featuredProjects.map((project, index) => (
+				<article
+					class="portfolio-card min-w-0 rounded-md border border-line bg-card p-[1.35rem]"
+					data-reveal
+					style={`--reveal-delay: ${70 + index * 70}ms`}
+				>
+					<p class="text-[0.76rem] font-semibold text-pine">{project.type}</p>
+					<h2 class="mt-2.5 text-[1.12rem] font-[630] tracking-[-0.025em] leading-[1.35]">
+						{project.name}
+					</h2>
+					<p class="mt-2.5 text-[0.89rem] leading-[1.65] text-ink">{project.summary}</p>
+					<p class="mt-3 text-[0.86rem] leading-[1.65] text-subtle">{project.contribution}</p>
+					<p class="mt-3.5 text-[0.77rem] leading-[1.6] text-subtle">{project.languages}</p>
+					<a
+						class="link-arrow mt-4 inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-pine underline-offset-[0.2em] hover:decoration-2"
+						href={project.url}
+						target="_blank"
+						rel="noreferrer"
+					>
+						{project.linkLabel} <span aria-hidden="true">↗</span>
+					</a>
+				</article>
+			))
+		}
+	</div>
+</PortfolioSection>

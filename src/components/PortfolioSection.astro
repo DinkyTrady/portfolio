@@ -1,0 +1,15 @@
+---
+interface Props {
+	id: string;
+	labelledBy: string;
+}
+
+const { id, labelledBy } = Astro.props;
+---
+
+<div class="w-full h-0 overflow-hidden pointer-events-none" data-section-anchor={id} aria-hidden="true"></div>
+<section class="page-section" id={id} aria-labelledby={labelledBy}>
+	<div class="page-section__inner">
+		<slot />
+	</div>
+</section>
