@@ -286,11 +286,6 @@ export const contacts: ContactItem[] = [
 		href: 'mailto:ranoriginmycentral@gmail.com',
 	},
 	{
-		label: 'Phone',
-		value: '+62 838-983-270-93',
-		href: 'tel:+6283898327093',
-	},
-	{
 		label: 'GitHub',
 		value: 'github.com/DinkyTrady',
 		href: 'https://github.com/DinkyTrady',
