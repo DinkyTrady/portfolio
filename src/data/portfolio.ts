@@ -291,4 +291,10 @@ export const contacts: ContactItem[] = [
 		href: 'https://github.com/DinkyTrady',
 		external: true,
 	},
+  {
+    label: 'LinkedIn',
+    value: "Randy Dinky Saputra",
+    href: "https://www.linkedin.com/in/randy-dinky-saputra-4b042537a",
+    external: true
+  }
 ];
